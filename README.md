@@ -1,113 +1,89 @@
-# Customer Churn Analysis 📊
+# 📊 Customer Churn Analysis
 
-## Overview
+Exploratory data analysis of **7,043 telecom customers** to identify the demographic, contractual, and service-related factors that drive customer churn — built with Python, Pandas, and Seaborn.
 
-This project performs **Exploratory Data Analysis (EDA)** on a customer churn dataset to identify the factors that influence customer retention and churn behavior. The analysis includes data cleaning, preprocessing, visualization, and insights generation using Python's data analysis libraries.
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat&logo=pandas&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat&logo=jupyter&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-blue.svg)
 
-## Objectives
+---
 
-* Understand customer churn patterns.
-* Clean and preprocess customer data.
-* Analyze demographic and service-related factors affecting churn.
-* Visualize trends and relationships in the dataset.
-* Generate insights that can help businesses improve customer retention.
+## 📌 Overview
 
-## Dataset
+This project performs **Exploratory Data Analysis (EDA)** on a telecom customer churn dataset to identify the factors that influence customer retention and churn behavior. The analysis covers data cleaning, preprocessing, visualization, and insight generation — the kind of first-pass analysis that typically precedes building a churn-prediction model.
 
-The project uses the **Customer Churn Dataset**, which contains information about customers, including:
+## 🎯 Objectives
 
-* Customer ID
-* Gender
-* Senior Citizen Status
-* Tenure
-* Contract Type
-* Payment Method
-* Internet Services
-* Additional Services (Online Security, Backup, Streaming, etc.)
-* Total Charges
-* Churn Status
+- Understand customer churn patterns
+- Clean and preprocess customer data
+- Analyze demographic and service-related factors affecting churn
+- Visualize trends and relationships in the dataset
+- Generate insights that can help businesses improve customer retention
 
-## Technologies Used
+## 🗂️ Dataset
 
-* **Python**
-* **Pandas** – Data manipulation and analysis
-* **NumPy** – Numerical computations
-* **Matplotlib** – Data visualization
-* **Seaborn** – Statistical data visualization
-* **Jupyter Notebook**
+`data/customer_churn.csv` contains **7,043 customer records** with 21 fields, including:
 
-## Project Workflow
+`customerID`, `gender`, `SeniorCitizen`, `Partner`, `Dependents`, `tenure`, `PhoneService`, `MultipleLines`, `InternetService`, `OnlineSecurity`, `OnlineBackup`, `DeviceProtection`, `TechSupport`, `StreamingTV`, `StreamingMovies`, `Contract`, `PaperlessBilling`, `PaymentMethod`, `MonthlyCharges`, `TotalCharges`, `Churn`.
 
-### 1. Data Loading
+## 🛠️ Tech Stack
 
-* Import the dataset using Pandas.
-* Inspect the structure and contents of the dataset.
+| Tool | Purpose |
+|---|---|
+| **Python** | Core analysis language |
+| **Pandas** | Data manipulation and cleaning |
+| **NumPy** | Numerical computations |
+| **Matplotlib / Seaborn** | Data visualization |
+| **Jupyter Notebook** | Interactive analysis environment |
 
-### 2. Data Cleaning
+## 🔍 Project Workflow
 
-* Replace blank values in `TotalCharges`.
-* Convert `TotalCharges` from object type to float.
-* Check for missing and duplicate values.
-* Transform `SeniorCitizen` values from `0/1` to `Yes/No`.
+1. **Data Loading** — import the dataset with Pandas and inspect its structure.
+2. **Data Cleaning**
+   - Handle blank values in `TotalCharges`
+   - Convert `TotalCharges` from object to float
+   - Check for missing and duplicate values
+   - Transform `SeniorCitizen` from `0/1` to `Yes/No`
+3. **Exploratory Data Analysis** — churn broken down by gender, senior citizen status, tenure, contract type, internet/phone services, add-on services, and payment method.
+4. **Visualization** — count plots, pie charts, histograms, stacked bar charts, and comparative categorical plots.
 
-### 3. Exploratory Data Analysis
+## 💡 Key Insights
 
-The notebook analyzes churn based on various factors:
+- Customers on **month-to-month contracts** churn far more frequently than those on annual contracts.
+- **Shorter-tenure customers** are significantly more likely to leave.
+- Certain **payment methods** (notably electronic check) correlate with higher churn rates.
+- Customers **without online security or tech support add-ons** show higher churn.
+- **Senior citizens** exhibit different churn patterns compared to non-senior customers.
 
-* Overall churn distribution
-* Gender-wise churn analysis
-* Senior citizen churn patterns
-* Customer tenure distribution
-* Contract type and churn relationship
-* Internet and phone services analysis
-* Online services usage patterns
-* Payment methods and their impact on churn
+## 📁 Repository Structure
 
-### 4. Data Visualization
-
-Various visualizations are created, including:
-
-* Count plots
-* Pie charts
-* Histograms
-* Stacked bar charts
-* Comparative categorical plots
-
-## Key Insights
-
-* Customers with **month-to-month contracts** tend to churn more frequently.
-* Customers with **shorter tenure periods** are more likely to leave.
-* Certain **payment methods** show higher churn rates.
-* Service features such as **online security and tech support** appear to influence customer retention.
-* Senior citizens exhibit different churn patterns compared to non-senior customers.
-
-## Project Structure
-
-```text
+```
 Customer-Churn-Analysis/
-│
-├── Customer churn.ipynb      # Jupyter Notebook containing analysis
-├── Customer Churn.csv        # Dataset
-├── README.md                 # Project documentation
-└── requirements.txt          # Required dependencies
+├── data/
+│   └── customer_churn.csv                    # Raw dataset (7,043 rows, 21 columns)
+├── notebooks/
+│   └── customer_churn_analysis.ipynb         # Full EDA notebook
+├── reports/
+│   └── telco_customer_churn_analysis.pdf     # Written report summarizing findings
+├── requirements.txt                           # Python dependencies
+└── README.md
 ```
 
-## Installation
+## 🚀 How to Run This Project
 
 Clone the repository:
 
 ```bash
-git clone https://github.com/your-username/Customer-Churn-Analysis.git
+git clone https://github.com/sahilkadam28/Customer-Churn-Analysis.git
 cd Customer-Churn-Analysis
 ```
 
 Install the required libraries:
 
 ```bash
-pip install pandas numpy matplotlib seaborn jupyter
+pip install -r requirements.txt
 ```
-
-## Running the Project
 
 Launch Jupyter Notebook:
 
@@ -115,21 +91,19 @@ Launch Jupyter Notebook:
 jupyter notebook
 ```
 
-Open:
+Open `notebooks/customer_churn_analysis.ipynb` and run all cells to reproduce the analysis. For a quick read without running any code, see `reports/telco_customer_churn_analysis.pdf`.
 
-```text
-Customer churn.ipynb
-```
+## 🚧 Future Improvements
 
-and run all cells to reproduce the analysis.
+- [ ] Build machine learning models for churn prediction
+- [ ] Implement feature engineering techniques
+- [ ] Create an interactive dashboard using Plotly or Streamlit
+- [ ] Deploy the churn prediction system as a web application
 
-## Future Improvements
+## 📬 Connect
 
-* Build machine learning models for churn prediction.
-* Implement feature engineering techniques.
-* Create an interactive dashboard using Plotly or Streamlit.
-* Deploy the churn prediction system as a web application.
+**Sahil Kadam**
+Feel free to connect or reach out with questions/feedback about this project.
 
 ---
-
-⭐ If you found this project helpful, consider giving the repository a star!
+*If you found this project useful, consider giving it a ⭐!*
